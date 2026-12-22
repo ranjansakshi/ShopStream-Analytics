@@ -1,0 +1,28 @@
+
+[
+  {
+    "customer_id": "CUS101",
+    "customer_name": "Rahul Sharma",
+    "city": "Delhi"
+  },
+  {
+    "customer_id": "CUS102",
+    "customer_name": "Priya Verma",
+    "city": "Mumbai"
+  },
+  {
+    "customer_id": "CUS103",
+    "customer_name": "Amit Kumar",
+    "city": "Bangalore"
+  },
+  {
+    "customer_id": "CUS104",
+    "customer_name": "Neha Singh",
+    "city": "Pune"
+  },
+  {
+    "customer_id": "CUS105",
+    "customer_name": "Anjali Gupta",
+    "city": "Kolkata"
+  }
+]

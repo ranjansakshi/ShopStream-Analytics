@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Spark temporary files
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Checkpoints
+checkpoints/
+
+# Delta Lake generated data
+delta_lake/
+
+# Generated datasets
+data/
+
+# VS Code
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
