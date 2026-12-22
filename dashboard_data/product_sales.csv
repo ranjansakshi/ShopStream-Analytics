@@ -1,0 +1,6 @@
+product_id,product_name,units_sold,total_orders,total_revenue
+PROD201,Laptop,6168,2098,339240000.0
+PROD202,Smartphone,6157,2035,153925000.0
+PROD205,Watch,6372,2115,31860000.0
+PROD204,Shoes,6151,2054,18453000.0
+PROD203,Headphones,6170,2064,12340000.0

@@ -3,7 +3,6 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from pathlib import Path
-from deltalake import DeltaTable
 
 st.set_page_config(
     page_title="ShopStream Analytics",
@@ -30,25 +29,19 @@ h1, h2, h3 {
 
 st.title("🛒 ShopStream Analytics")
 st.caption("Real-Time E-Commerce Data Pipeline Dashboard")
-st.caption("🔄 Automatically refreshing every 30 seconds")
+st.caption("Powered by Kafka, PySpark and Delta Lake")
 
-BASE = Path("delta_lake/gold")
+BASE = Path(__file__).parent / "dashboard_data"
 
 @st.fragment(run_every="30s")
 def display_dashboard():
-
     try:
-        def read_gold(table_name):
-            path = BASE / table_name
-            dt = DeltaTable(str(path))
-            return dt.to_pyarrow_table().to_pandas()
-
-        business_df = read_gold("business_summary")
-        product_df = read_gold("product_sales")
-        customer_df = read_gold("customer_sales")
+        business_df = pd.read_csv(BASE / "business_summary.csv")
+        product_df = pd.read_csv(BASE / "product_sales.csv")
+        customer_df = pd.read_csv(BASE / "customer_sales.csv")
 
         if business_df.empty:
-            st.warning("No business data available yet.")
+            st.warning("No business data available.")
             return
 
         summary = business_df.iloc[0]
@@ -71,7 +64,7 @@ def display_dashboard():
                 product_df.sort_values("units_sold", ascending=False).head(10),
                 x="product_name",
                 y="units_sold",
-                title="Top 10 Selling Products",
+                title="Top Selling Products",
                 template="plotly_dark"
             )
             st.plotly_chart(fig, use_container_width=True)
@@ -92,7 +85,7 @@ def display_dashboard():
             customer_df.sort_values("total_spent", ascending=False).head(10),
             x="customer_id",
             y="total_spent",
-            title="Top 10 Customers by Spending",
+            title="Top Customers by Spending",
             template="plotly_dark"
         )
         st.plotly_chart(fig, use_container_width=True)
@@ -105,7 +98,10 @@ def display_dashboard():
 
         st.success("Dashboard loaded successfully!")
 
+    except FileNotFoundError:
+        st.error("Dashboard CSV files are missing. Please export Gold data first.")
+
     except Exception as e:
-        st.error(f"Could not load Gold Delta data: {e}")
+        st.error(f"Could not load dashboard data: {e}")
 
 display_dashboard()
