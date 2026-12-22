@@ -1,3 +1,4 @@
+
 # ShopStream Analytics
 ### Real-Time E-Commerce Data Engineering Pipeline
 
@@ -206,7 +207,6 @@ Through this project, I gained practical experience in:
 
 **Sakshi Ranjan**
 
-Computer Science and Engineering | Artificial Intelligence
+Computer Science and Engineering ( Artificial Intelligence )
 
-Project: ShopStream Analytics
 
